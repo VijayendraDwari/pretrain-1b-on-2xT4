@@ -140,7 +140,7 @@ The final session saved the u11445 checkpoint, evaluated it on the fixed 131,072
 
 ![Validation negative log-likelihood during pretraining](../results/validation_nll.svg)
 
-The full validation ledger is in [validation_curve.csv](../results/validation_curve.csv), and the final continuation chain is recorded in [session_checkpoints.csv](../results/session_checkpoints.csv).
+The [validation ledger](../results/validation_curve.csv) includes seven continuation checkpoints through 3.04B tokens. The [session checkpoint log](../results/session_checkpoints.csv) covers the original run through 1.5B tokens.
 
 ## Public model: Anvaya-1B
 

@@ -68,7 +68,7 @@ The run uses two 16 GB NVIDIA Tesla T4 GPUs with PyTorch FSDP `FULL_SHARD`. Each
 
 The supplied log records a **rank-0 PyTorch allocator high-water mark of 11.4088 GiB** and about **2.1K input tokens/second** through the captured continuation. The memory value is not total device usage or free memory, and it is not a measurement from both ranks. The exact FSDP settings and a derived state-memory estimate are in [memory and FSDP](docs/03_memory_and_fsdp.md).
 
-## Original 1.5B validation curve
+## Validation through 3.04B tokens
 
 Validation uses the same 131,072-token sample for every reported event. Selected points are shown below; the full ledger is in [results/validation_curve.csv](results/validation_curve.csv).
 
@@ -83,10 +83,11 @@ Validation uses the same 131,072-token sample for every reported event. Selected
 | 9,712 | 1,272,971,264 | 3.24208 | 25.59 | 39.05% |
 | 10,917 | 1,430,913,024 | 3.21850 | 24.99 | 39.25% |
 | **11,445** | **1,500,119,040** | **3.21237** | **24.84** | **39.36%** |
+| **23,228** | **3,044,540,416** | **3.11608** | **22.56** | **40.44%** |
 
-![Validation negative log-likelihood by training tokens](results/validation_nll.svg)
+![Anvaya validation NLL fell from 10.74244 to 3.21237 at 1.5B tokens and 3.11608 at 3.04B tokens](results/validation_nll.svg)
 
-Across the full run, fixed-validation NLL fell from **10.74244 at u2** to **3.21237 at completion**. From the preserved u4269 / 559.55M continuation boundary alone, NLL improved from **3.58536 to 3.21237**, perplexity from **36.07 to 24.84**, and token accuracy from **35.71% to 39.36%**.
+The chart shows all recorded validation points from the original run and seven published continuation checkpoints. The right panel expands the vertical scale to show the change after 1.5B tokens.
 
 These are next-token metrics and do not establish downstream capability.
 

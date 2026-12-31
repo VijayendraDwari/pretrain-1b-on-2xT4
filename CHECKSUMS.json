@@ -16,8 +16,8 @@
     "sha256": "576ae7f3a4d114bb4cf6876e11bdffa58c7426f86acdaaea0e54a2e3a990b906"
   },
   "README.md": {
-    "bytes": 13709,
-    "sha256": "25b9ac2187c94a136a26bf1dee7c0b9122684f23276757e6115fbd7163d91e0a"
+    "bytes": 13732,
+    "sha256": "71ebe0d8108dce83dd34d171b52e3d9212aa6f7120372f8d38fa0a6fae9cc5ac"
   },
   "data/dataset_contract.md": {
     "bytes": 1299,
@@ -108,24 +108,24 @@
     "sha256": "7514299b46fdb7a246d183329b8498302c2975a0fa459ead1215e4c883768d24"
   },
   "results/README.md": {
-    "bytes": 1410,
-    "sha256": "6951fececfc0ed127c0fbb37d72a8ae2431a109ecb3edb217498aed903574138"
+    "bytes": 1859,
+    "sha256": "af57d6cec6cc198bcb1b3d1e8c5c0fec014c070904134a4f5e667200662d14f6"
   },
   "results/milestones.md": {
     "bytes": 2507,
     "sha256": "48aa9e7eb3992878176b3c59fc82211f9d35e816620309673b840e7b921b5e7c"
   },
   "results/plot_validation.py": {
-    "bytes": 2200,
-    "sha256": "45da65dd5e10ca3aec2f7c847246cb72cab992edb2d46b3be331a476107b9510"
+    "bytes": 2865,
+    "sha256": "0d6ab430720d23bccaa73780887dd758e4ea0e588be2f76fb371dd7324ffcf1d"
   },
   "results/training_curve.csv": {
     "bytes": 49876,
     "sha256": "01d504c22d512bcfa2bd5a22f3a27a4967b7083187e48af689fb461fa1c23581"
   },
   "results/validation_curve.csv": {
-    "bytes": 9238,
-    "sha256": "0391a42a4762d6258783a5630182af71d517dae92839a104066afba71653af3e"
+    "bytes": 9753,
+    "sha256": "5141153747eefd12d68762adec28ffdea0ea85e2ae6fd04d3b4a1bd469674224"
   },
   "train/config_1b_t4.json": {
     "bytes": 686,
@@ -140,8 +140,8 @@
     "sha256": "55a57185b100a8f63f1e3b77c5fd80726b952c8abe49b0a06f9aa5af5a83f440"
   },
   "results/validation_nll.svg": {
-    "bytes": 12209,
-    "sha256": "209eaa3af9db53db0a7d4d4a948fa086ce0305386fe4d443c9bb3d95faf1ded2"
+    "bytes": 32358,
+    "sha256": "a0ec30db38527e143902e34db0f07e458b85b648a73097ecf9ab18b10030eb5b"
   },
   "research/launch/ARTICLE_V1.md": {
     "bytes": 16210,
@@ -156,8 +156,8 @@
     "sha256": "cb02d080b10d68367e351f9f243406dc098a5d87b55d873b2d235ca59ed7a224"
   },
   "docs/PRETRAIN_1B_LLM_FROM_SCRATCH.md": {
-    "bytes": 9934,
-    "sha256": "5f8eb5f04e0006954b00cb6703d3e56e0698cd7e905ca5749e43a92b424109b1"
+    "bytes": 9962,
+    "sha256": "83e63175ee6b4ce0181ad461ac655ae574759f6a5b91c5fc86c98be1749a0a65"
   },
   "results/session_checkpoints.csv": {
     "bytes": 1638,
