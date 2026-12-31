@@ -60,6 +60,6 @@ The full recipe is public on GitHub:
 
 The repository includes the canonical trainer, FineWeb data-preparation contract, PyTorch FSDP setup, Kaggle continuation workflow, checkpoint recovery design, architecture and parameter-count notes, memory accounting, evaluation protocol, raw validation/training curves, and the failures encountered along the way.
 
-The model also has a public name: **Anvaya-1B**. The selected training trajectory is now public as immutable Hugging Face revisions: **160M, 240M, 320M, 400M, 560M, 800M, 1B, 1.2B, 1.35B, and 1.5B-final**. The default revision is the completed u11445 / 1,500,119,040-token model.
+The model is **Anvaya-1B**. The original run reached `1.5B` at update 11,445. Seven further checkpoints cover the D2O continuation. Hugging Face `main` now serves the `3.04B` weights at update 23,228 (3,044,540,416 input tokens).
 
 If you work on model pretraining, distributed PyTorch, constrained-compute research, or simply want to understand what changes when a GPT stops being a toy, I’d value your feedback.

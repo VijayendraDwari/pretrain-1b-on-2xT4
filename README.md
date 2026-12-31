@@ -1,6 +1,6 @@
 # Pretrain a 1B-Parameter Language Model From Scratch on 2× T4 GPUs
 
-
+**[Anvaya-1B on Hugging Face](https://huggingface.co/Vijayendra/Anvaya-1B)** · [17 public checkpoints](releases/README.md) from 160M to 3.04B tokens.
 
 This repository is a **reproducible LLM pretraining recipe and engineering case study** for training a **1B-parameter language model from random initialization** on **2×16GB NVIDIA Tesla T4 GPUs**. The current model has exactly **1,018,126,848 trainable parameters**, uses a 4096-token context, and is pretrained on FineWeb-derived tokens with **PyTorch FSDP `FULL_SHARD`**, gradient accumulation, activation checkpointing, mixed precision, fixed validation, and crash-safe continuation across temporary Kaggle sessions.
 
@@ -22,7 +22,7 @@ This is an educational case study, not a new training algorithm or architecture,
 | Inspect measured results | [Validation curve](results/validation_curve.csv) · [Milestones](results/milestones.md) · [Plot](results/validation_nll.svg) |
 | Load the public model checkpoint | [Anvaya-1B on Hugging Face](https://huggingface.co/Vijayendra/Anvaya-1B) |
 
-## Completed run status
+## Original 1.5B run
 
 The reference run completed on **20 November 2026** at the configured whole-update token boundary.
 
@@ -68,7 +68,7 @@ The run uses two 16 GB NVIDIA Tesla T4 GPUs with PyTorch FSDP `FULL_SHARD`. Each
 
 The supplied log records a **rank-0 PyTorch allocator high-water mark of 11.4088 GiB** and about **2.1K input tokens/second** through the captured continuation. The memory value is not total device usage or free memory, and it is not a measurement from both ranks. The exact FSDP settings and a derived state-memory estimate are in [memory and FSDP](docs/03_memory_and_fsdp.md).
 
-## Completed validation curve
+## Original 1.5B validation curve
 
 Validation uses the same 131,072-token sample for every reported event. Selected points are shown below; the full ledger is in [results/validation_curve.csv](results/validation_curve.csv).
 
@@ -90,32 +90,39 @@ Across the full run, fixed-validation NLL fell from **10.74244 at u2** to **3.21
 
 These are next-token metrics and do not establish downstream capability.
 
-The complete model-only checkpoint lineage is now public on [Vijayendra/Anvaya-1B](https://huggingface.co/Vijayendra/Anvaya-1B). Ten immutable revisions span the run from **160M** through **1.5B-final**; `main` points to the final u11445 export. See [checkpoint releases](releases/README.md) for exact update/token provenance.
+The original run reached `1.5B` at update 11,445. Seven further checkpoints cover the D2O continuation. Hugging Face `main` now serves the `3.04B` weights at update 23,228 (3,044,540,416 input tokens). On the same D1 validation sample, perplexity fell from 24.84 to 22.56 during the continuation. See [validation metrics for all 17 checkpoints](releases/README.md).
 
 ## Public checkpoint lineage
 
-The complete Anvaya-1B training lineage is public as immutable Hugging Face revisions. Each release is a model-only FP16 safetensors export reconstructed from a COMPLETE two-rank FSDP checkpoint and checked against the exact **1,018,126,848-parameter** architecture contract before publication.
+Each release is a model-only FP16 safetensors export reconstructed from a COMPLETE two-rank FSDP checkpoint and checked against the exact **1,018,126,848-parameter** architecture contract before publication.
 
 | HF revision | Update | Exact model-input tokens |
 |---|---:|---:|
-| `160M` | 1,225 | 160,563,200 |
-| `240M` | 1,829 | 239,730,688 |
-| `320M` | 2,436 | 319,291,392 |
-| `400M` | 3,031 | 397,279,232 |
-| `560M` | 4,269 | 559,546,368 |
-| `800M` | 6,042 | 791,937,024 |
-| `1B` | 7,879 | 1,032,716,288 |
-| `1.2B` | 9,090 | 1,191,444,480 |
-| `1.35B` | 10,282 | 1,347,682,304 |
-| **`1.5B-final`** | **11,445** | **1,500,119,040** |
+| [`160M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/160M) | 1,225 | 160,563,200 |
+| [`240M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/240M) | 1,829 | 239,730,688 |
+| [`320M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/320M) | 2,436 | 319,291,392 |
+| [`400M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/400M) | 3,031 | 397,279,232 |
+| [`560M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/560M) | 4,269 | 559,546,368 |
+| [`800M`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/800M) | 6,042 | 791,937,024 |
+| [`1B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1B) | 7,879 | 1,032,716,288 |
+| [`1.2B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.2B) | 9,090 | 1,191,444,480 |
+| [`1.35B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.35B) | 10,282 | 1,347,682,304 |
+| [`1.5B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.5B) | 11,445 | 1,500,119,040 |
+| [`1.57B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.57B) | 11,979 | 1,570,111,488 |
+| [`1.73B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.73B) | 13,209 | 1,731,330,048 |
+| [`1.96B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/1.96B) | 14,990 | 1,964,769,280 |
+| [`2.27B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/2.27B) | 17,313 | 2,269,249,536 |
+| [`2.50B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/2.50B) | 19,083 | 2,501,246,976 |
+| [`2.73B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/2.73B) | 20,863 | 2,734,555,136 |
+| [`3.04B`](https://huggingface.co/Vijayendra/Anvaya-1B/tree/3.04B) | 23,228 | 3,044,540,416 |
 
-The early `160M` artifact was independently load-tested on an NVIDIA L4 and produced finite logits with shape `[1, 1, 128256]` plus recognizable English continuations. The same export pipeline—architecture/shape verification, safetensors packaging, manifest/checksums and generation smoke testing—was used for the later public milestones. The immutable revisions make it possible to study generation behavior longitudinally across training rather than exposing only the final model.
+The `160M` export produced finite logits of shape `[1, 1, 128256]` on an NVIDIA L4. For the original run’s endpoint use `revision="1.5B"`. For the latest listed weights use `revision="3.04B"`.
 
 ## Early behavioral comparison with Pythia-1B
 
 I also ran a frozen generation suite against **EleutherAI/pythia-1b**, whose **1,011,781,632 parameters** make it an unusually close scale reference for Anvaya's **1,018,126,848** parameters.
 
-The first comparison brackets Anvaya's current token exposure:
+The first comparison brackets Anvaya's 160M checkpoint:
 
 | Model | Approx. tokens | Optimizer updates |
 |---|---:|---:|

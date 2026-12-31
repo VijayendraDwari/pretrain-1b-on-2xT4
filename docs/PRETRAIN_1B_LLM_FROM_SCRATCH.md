@@ -134,7 +134,7 @@ The configured 1.5B-token budget has now been completed.
 | Validation perplexity | **24.83799** |
 | Validation token accuracy | **39.3593%** |
 | Latest sampled training telemetry | **u11440 / 1,499,463,680 tokens** |
-| Public Hugging Face weights | **10 immutable revisions; `main` = `1.5B-final` / u11445 / 1,500,119,040 tokens** |
+| Public Hugging Face weights | [17 revisions](../releases/README.md) · `main` serves `3.04B` at update 23,228 |
 
 The final session saved the u11445 checkpoint, evaluated it on the fixed 131,072-token validation sample, and terminated normally because the configured token target had been reached. This is therefore a completed reference run rather than an in-progress training frontier.
 
@@ -146,7 +146,7 @@ The full validation ledger is in [validation_curve.csv](../results/validation_cu
 
 The public model artifact is available at [Vijayendra/Anvaya-1B](https://huggingface.co/Vijayendra/Anvaya-1B).
 
-The public repository now exposes the complete selected training lineage as immutable revisions: `160M`, `240M`, `320M`, `400M`, `560M`, `800M`, `1B`, `1.2B`, `1.35B`, and `1.5B-final`. The default `main` revision points to the final u11445 model-only export.
+The original run reached `1.5B` at update 11,445. Seven further checkpoints cover the D2O continuation. Hugging Face `main` now serves the `3.04B` weights at update 23,228 (3,044,540,416 input tokens). To reproduce the endpoint of this guide, use `revision="1.5B"`.
 
 ## What this recipe is useful for
 

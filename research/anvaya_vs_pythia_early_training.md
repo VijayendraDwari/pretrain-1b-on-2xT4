@@ -266,7 +266,7 @@ This asks:
 
 ### Update-matched
 
-Anvaya's current public checkpoint is update **1225**.
+The Anvaya checkpoint tested here is update **1225**.
 
 A Pythia checkpoint around step1024 is much closer in optimizer-update count, although it has consumed roughly **2.15B tokens** because of its much larger global batch.
 
@@ -278,22 +278,9 @@ The distinction between these two views may be more educational than a single "t
 
 ## Current interpretation
 
-The early 160M-vs-Pythia comparison remains a historical behavioral probe, not an architecture claim. Anvaya-1B has since completed its configured training budget and the selected training trajectory is now public as immutable Hugging Face revisions.
+The early 160M-vs-Pythia comparison remains a historical behavioral probe, not an architecture claim. The original run reached `1.5B` at update 11,445. Seven further checkpoints cover the D2O continuation. Hugging Face `main` now serves the `3.04B` weights at update 23,228 (3,044,540,416 input tokens).
 
-The same frozen generation suite can now be repeated longitudinally across:
-
-- `160M` — u1225 / 160,563,200 tokens;
-- `240M` — u1829 / 239,730,688 tokens;
-- `320M` — u2436 / 319,291,392 tokens;
-- `400M` — u3031 / 397,279,232 tokens;
-- `560M` — u4269 / 559,546,368 tokens;
-- `800M` — u6042 / 791,937,024 tokens;
-- `1B` — u7879 / 1,032,716,288 tokens;
-- `1.2B` — u9090 / 1,191,444,480 tokens;
-- `1.35B` — u10282 / 1,347,682,304 tokens;
-- `1.5B-final` — u11445 / 1,500,119,040 tokens.
-
-This turns the original one-off early-generation comparison into a reproducible longitudinal study of **how language behavior changes during pretraining**. The Pythia comparison should continue to be interpreted with its batch-size, warmup, tokenizer, corpus, architecture and update-density confounds intact.
+The same frozen generation suite could be repeated across [all 17 public checkpoints](../releases/README.md). The Pythia comparison should continue to be interpreted with its batch-size, warmup, tokenizer, corpus, architecture and update-density confounds intact.
 
 ## Sources
 

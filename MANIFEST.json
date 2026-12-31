@@ -1,7 +1,7 @@
 {
   "name": "pretrain-1b-on-2xT4",
   "version": "1.1.0",
-  "status": "training-complete-checkpoints-public",
+  "status": "reference-run-complete-continuation-published",
   "author": "Vijayendra Dwari",
   "model": {
     "exact_trainable_parameters": 1018126848,
@@ -45,9 +45,9 @@
     },
     "public_weight_release": {
       "repo": "Vijayendra/Anvaya-1B",
-      "default_revision": "1.5B-final",
-      "update": 11445,
-      "tokens": 1500119040
+      "default_revision": "3.04B",
+      "update": 23228,
+      "tokens": 3044540416
     },
     "public_revisions": [
       {
@@ -96,11 +96,47 @@
         "tokens": 1347682304
       },
       {
-        "revision": "1.5B-final",
+        "revision": "1.5B",
         "update": 11445,
         "tokens": 1500119040
+      },
+      {
+        "revision": "1.57B",
+        "update": 11979,
+        "tokens": 1570111488
+      },
+      {
+        "revision": "1.73B",
+        "update": 13209,
+        "tokens": 1731330048
+      },
+      {
+        "revision": "1.96B",
+        "update": 14990,
+        "tokens": 1964769280
+      },
+      {
+        "revision": "2.27B",
+        "update": 17313,
+        "tokens": 2269249536
+      },
+      {
+        "revision": "2.50B",
+        "update": 19083,
+        "tokens": 2501246976
+      },
+      {
+        "revision": "2.73B",
+        "update": 20863,
+        "tokens": 2734555136
+      },
+      {
+        "revision": "3.04B",
+        "update": 23228,
+        "tokens": 3044540416
       }
-    ]
+    ],
+    "scope": "Original 1.5B run. Public revisions include the D2O continuation."
   },
   "dataset": {
     "source": "HuggingFaceFW/fineweb",

@@ -175,7 +175,7 @@ From u1225 to completion, validation NLL improved from **4.75070 to 3.21237**, p
 
 These numbers are next-token metrics on the project's fixed 131,072-token validation sample. They are **not** downstream benchmark results and do not establish general model capability.
 
-The selected Anvaya-1B training lineage is now public as immutable Hugging Face revisions from `160M` through `1.5B-final`. The default `main` revision points to u11445 / 1,500,119,040 tokens. Each public revision is a model-only FP16 safetensors export reconstructed from a COMPLETE FSDP checkpoint and verified against the exact architecture contract.
+The original run reached `1.5B` at update 11,445. Seven further checkpoints cover the D2O continuation. Hugging Face `main` now serves the `3.04B` weights at update 23,228 (3,044,540,416 input tokens).
 
 ## Why two T4s?
 
@@ -286,7 +286,7 @@ The detailed note, including example generations and the distinction between tok
 
 Publishing only the final model would hide one of the most useful parts of the project: the changing behavior of the same architecture as training progresses. The immutable checkpoint series preserves that trajectory while keeping exact update/token provenance.
 
-The public revisions are `160M`, `240M`, `320M`, `400M`, `560M`, `800M`, `1B`, `1.2B`, `1.35B`, and `1.5B-final`. This makes it possible to rerun the same generation or evaluation suite across training time instead of treating the final checkpoint as the only artifact.
+The [17 public checkpoints](../../releases/README.md) let readers repeat the same generation or evaluation suite across training. Use `revision="1.5B"` to reproduce the endpoint described here.
 
 ## What the repository contains
 
